@@ -1,8 +1,9 @@
 {
   "used_ids": [
-    "public-goods"
+    "public-goods",
+    "goal-displacement"
   ],
-  "last_used_id": "public-goods",
+  "last_used_id": "goal-displacement",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -489,12 +490,16 @@
       "concept_name": "公共物品",
       "source": "llm",
       "file": "2026-11-28-20-公共物品.md"
+    },
+    {
+      "time": "2026-11-29T17:29:53+08:00",
+      "concept_id": "goal-displacement",
+      "concept_name": "目标置换",
+      "source": "llm",
+      "file": "2026-11-29-17-目标置换.md"
     }
   ],
   "slot_done": {
-    "2026-11-21": [
-      "1200"
-    ],
     "2026-11-22": [
       "1200"
     ],
@@ -514,6 +519,9 @@
       "1200"
     ],
     "2026-11-28": [
+      "1200"
+    ],
+    "2026-11-29": [
       "1200"
     ]
   }
