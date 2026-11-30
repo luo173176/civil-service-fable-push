@@ -1,9 +1,10 @@
 {
   "used_ids": [
     "public-goods",
-    "goal-displacement"
+    "goal-displacement",
+    "loss-aversion"
   ],
-  "last_used_id": "goal-displacement",
+  "last_used_id": "loss-aversion",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -497,12 +498,16 @@
       "concept_name": "目标置换",
       "source": "llm",
       "file": "2026-11-29-17-目标置换.md"
+    },
+    {
+      "time": "2026-11-30T16:52:58+08:00",
+      "concept_id": "loss-aversion",
+      "concept_name": "损失厌恶",
+      "source": "llm",
+      "file": "2026-11-30-16-损失厌恶.md"
     }
   ],
   "slot_done": {
-    "2026-11-22": [
-      "1200"
-    ],
     "2026-11-23": [
       "1200"
     ],
@@ -522,6 +527,9 @@
       "1200"
     ],
     "2026-11-29": [
+      "1200"
+    ],
+    "2026-11-30": [
       "1200"
     ]
   }
