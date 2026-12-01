@@ -2,9 +2,10 @@
   "used_ids": [
     "public-goods",
     "goal-displacement",
-    "loss-aversion"
+    "loss-aversion",
+    "occams-razor"
   ],
-  "last_used_id": "loss-aversion",
+  "last_used_id": "occams-razor",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -505,12 +506,16 @@
       "concept_name": "损失厌恶",
       "source": "llm",
       "file": "2026-11-30-16-损失厌恶.md"
+    },
+    {
+      "time": "2026-12-01T18:56:33+08:00",
+      "concept_id": "occams-razor",
+      "concept_name": "奥卡姆剃刀",
+      "source": "llm",
+      "file": "2026-12-01-18-奥卡姆剃刀.md"
     }
   ],
   "slot_done": {
-    "2026-11-23": [
-      "1200"
-    ],
     "2026-11-24": [
       "1200"
     ],
@@ -530,6 +535,9 @@
       "1200"
     ],
     "2026-11-30": [
+      "1200"
+    ],
+    "2026-12-01": [
       "1200"
     ]
   }
