@@ -3,9 +3,10 @@
     "public-goods",
     "goal-displacement",
     "loss-aversion",
-    "occams-razor"
+    "occams-razor",
+    "externality"
   ],
-  "last_used_id": "occams-razor",
+  "last_used_id": "externality",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -513,12 +514,16 @@
       "concept_name": "奥卡姆剃刀",
       "source": "llm",
       "file": "2026-12-01-18-奥卡姆剃刀.md"
+    },
+    {
+      "time": "2026-12-02T16:32:47+08:00",
+      "concept_id": "externality",
+      "concept_name": "外部性",
+      "source": "llm",
+      "file": "2026-12-02-16-外部性.md"
     }
   ],
   "slot_done": {
-    "2026-11-24": [
-      "1200"
-    ],
     "2026-11-25": [
       "1200"
     ],
@@ -538,6 +543,9 @@
       "1200"
     ],
     "2026-12-01": [
+      "1200"
+    ],
+    "2026-12-02": [
       "1200"
     ]
   }
