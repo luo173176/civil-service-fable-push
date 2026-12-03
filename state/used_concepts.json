@@ -4,9 +4,10 @@
     "goal-displacement",
     "loss-aversion",
     "occams-razor",
-    "externality"
+    "externality",
+    "social-capital"
   ],
-  "last_used_id": "externality",
+  "last_used_id": "social-capital",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -521,12 +522,16 @@
       "concept_name": "外部性",
       "source": "llm",
       "file": "2026-12-02-16-外部性.md"
+    },
+    {
+      "time": "2026-12-03T12:12:50+08:00",
+      "concept_id": "social-capital",
+      "concept_name": "社会资本",
+      "source": "llm",
+      "file": "2026-12-03-12-社会资本.md"
     }
   ],
   "slot_done": {
-    "2026-11-25": [
-      "1200"
-    ],
     "2026-11-26": [
       "1200"
     ],
@@ -546,6 +551,9 @@
       "1200"
     ],
     "2026-12-02": [
+      "1200"
+    ],
+    "2026-12-03": [
       "1200"
     ]
   }
