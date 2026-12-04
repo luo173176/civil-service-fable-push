@@ -5,9 +5,10 @@
     "loss-aversion",
     "occams-razor",
     "externality",
-    "social-capital"
+    "social-capital",
+    "path-dependence"
   ],
-  "last_used_id": "social-capital",
+  "last_used_id": "path-dependence",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -529,12 +530,16 @@
       "concept_name": "社会资本",
       "source": "llm",
       "file": "2026-12-03-12-社会资本.md"
+    },
+    {
+      "time": "2026-12-04T13:08:39+08:00",
+      "concept_id": "path-dependence",
+      "concept_name": "路径依赖",
+      "source": "llm",
+      "file": "2026-12-04-13-路径依赖.md"
     }
   ],
   "slot_done": {
-    "2026-11-26": [
-      "1200"
-    ],
     "2026-11-27": [
       "1200"
     ],
@@ -554,6 +559,9 @@
       "1200"
     ],
     "2026-12-03": [
+      "1200"
+    ],
+    "2026-12-04": [
       "1200"
     ]
   }
