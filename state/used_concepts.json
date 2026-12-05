@@ -6,9 +6,10 @@
     "occams-razor",
     "externality",
     "social-capital",
-    "path-dependence"
+    "path-dependence",
+    "garbage-can"
   ],
-  "last_used_id": "path-dependence",
+  "last_used_id": "garbage-can",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -537,12 +538,16 @@
       "concept_name": "路径依赖",
       "source": "llm",
       "file": "2026-12-04-13-路径依赖.md"
+    },
+    {
+      "time": "2026-12-05T12:39:16+08:00",
+      "concept_id": "garbage-can",
+      "concept_name": "垃圾桶模型",
+      "source": "llm",
+      "file": "2026-12-05-12-垃圾桶模型.md"
     }
   ],
   "slot_done": {
-    "2026-11-27": [
-      "1200"
-    ],
     "2026-11-28": [
       "1200"
     ],
@@ -562,6 +567,9 @@
       "1200"
     ],
     "2026-12-04": [
+      "1200"
+    ],
+    "2026-12-05": [
       "1200"
     ]
   }
