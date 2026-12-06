@@ -7,9 +7,10 @@
     "externality",
     "social-capital",
     "path-dependence",
-    "garbage-can"
+    "garbage-can",
+    "confirmation-bias"
   ],
-  "last_used_id": "garbage-can",
+  "last_used_id": "confirmation-bias",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -545,12 +546,16 @@
       "concept_name": "垃圾桶模型",
       "source": "llm",
       "file": "2026-12-05-12-垃圾桶模型.md"
+    },
+    {
+      "time": "2026-12-06T19:29:00+08:00",
+      "concept_id": "confirmation-bias",
+      "concept_name": "确认偏误",
+      "source": "llm",
+      "file": "2026-12-06-19-确认偏误.md"
     }
   ],
   "slot_done": {
-    "2026-11-28": [
-      "1200"
-    ],
     "2026-11-29": [
       "1200"
     ],
@@ -570,6 +575,9 @@
       "1200"
     ],
     "2026-12-05": [
+      "1200"
+    ],
+    "2026-12-06": [
       "1200"
     ]
   }
