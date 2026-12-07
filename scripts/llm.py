@@ -151,5 +151,5 @@ class LLMClient:
         if length > cls.STORY_HARD_MAX:
             return False, f"故事 {length} 字，超出 {cls.STORY_HARD_MAX} 字硬上限"
         if length > cls.STORY_SOFT_MAX:
-            logger.warning("故事 %s 字，略超 1000 字上限，予以接受", length)
+            logger.warning("故事 %s 字，略超 %s 字建议上限，予以接受", length, cls.STORY_SOFT_MAX)
         return True, "ok"
