@@ -147,9 +147,9 @@ class LLMClient:
             return False, "找不到寓言故事部分"
         length = len(story.group(1).strip())
         if length < cls.STORY_MIN:
-            return False, f"故事仅 {length} 字（要求 700-1000 字）"
+            return False, f"故事仅 {length} 字（要求至少 {cls.STORY_MIN} 字，建议不超过 {cls.STORY_SOFT_MAX} 字）"
         if length > cls.STORY_HARD_MAX:
-            return False, f"故事 {length} 字，超出 1000 字上限太多"
+            return False, f"故事 {length} 字，超出 {cls.STORY_HARD_MAX} 字硬上限"
         if length > cls.STORY_SOFT_MAX:
             logger.warning("故事 %s 字，略超 1000 字上限，予以接受", length)
         return True, "ok"
