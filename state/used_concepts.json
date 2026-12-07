@@ -9,9 +9,10 @@
     "path-dependence",
     "garbage-can",
     "confirmation-bias",
-    "policy-implementation-gap"
+    "policy-implementation-gap",
+    "marxist-materialism"
   ],
-  "last_used_id": "policy-implementation-gap",
+  "last_used_id": "marxist-materialism",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -561,6 +562,13 @@
       "concept_name": "政策执行偏差",
       "source": "llm",
       "file": "2026-12-07-18-政策执行偏差.md"
+    },
+    {
+      "time": "2026-12-07T22:11:58+08:00",
+      "concept_id": "marxist-materialism",
+      "concept_name": "马克思主义哲学基本原理",
+      "source": "llm",
+      "file": "2026-12-07-22-马克思主义哲学基本原理.md"
     }
   ],
   "slot_done": {
