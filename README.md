@@ -1,252 +1,158 @@
-# civil-service-fable-push 🏛️📖
+# civil-service-fable-push：四川事业单位综合岗寓言训练
 
-> 每天中午 **12:00**（北京时间），把一个公共管理研究生水平的概念
-> 藏进一篇寓言故事里，推送到你的手机上——
-> 读到最后一刻才恍然大悟：**"原来讲的是这个。"**
+> 每天中午 **12:00**（北京时间），围绕四川事业单位综合岗公共科目《综合知识》的一个模块或题型，先用一篇寓言帮助理解，再给出考点、解题步骤和原创训练题，推送到手机上。
 
-## 效果示例
+## 内容形式
 
-摘自 [examples/阿罗不可能定理.md](examples/阿罗不可能定理.md)：
+每次推送包含：
 
-> 三位长辈各写一张字条，两两相比竟转出一个圈；打分不分胜负；一个注定垫底的"祠堂"半路杀出，反而改写了别人家的输赢……直到账本最后一页，谜底才揭晓——**阿罗不可能定理**。
+1. **寓言故事**：用村落、机关、集市、驿站等具体场景呈现一个知识点或做题陷阱；
+2. **题型与考点揭晓**：说明所属模块、适用题型和核心考点；
+3. **题型拆解**：把审题、排除和作答步骤讲清楚；
+4. **必背清单**：整理成考前可快速复习的短句；
+5. **四川考场提醒**：结合四川《综合知识》考试范围；
+6. **训练题**：提供判断、单选、多选、判断简析、案例分析或写作训练，并附答案解析。
 
-每次推送包含：寓言故事（700-1000 字）→ 概念揭晓 → 概念解释（800-1500 字）→ 隐喻对应表 → 公务员考试视角 → 思考题。
+寓言是理解工具，不是把考试知识改写成故事就结束；每篇文章必须回到题型、依据和作答方法。
+
+## 训练范围
+
+训练主题库依据四川省人力资源和社会保障厅发布的《四川省事业单位公开招聘工作人员公共科目〈综合知识〉笔试考试大纲》设计，覆盖：
+
+- 思想政治与时事知识；
+- 宪法、行政法、民法典、刑法、监察法和公职人员政务处分等法律常识；
+- 经济和管理常识，包括供求、宏观调控、公共管理、公共政策和危机管理；
+- 科技与文化常识；
+- 国情、省情和四川区域发展；
+- 公文文种、格式和撰写；
+- 职业能力测试中的言语理解、判断推理、数量关系与资料分析；
+- 判断简析、案例分析（含材料评价分析）和综合知识写作。
+
+四川官方大纲明确，《综合知识》包含客观性和主观性试题，题型包括判断题、填空题、单项选择题、多项选择题、判断简析题、案例分析（含材料评价分析）题、写作题等。具体考试科目、时间和题型安排仍以当次招聘公告为准。
 
 ## 功能特性
 
-- **概念库 68 个**：公共政策、公共管理、行政法、经济学、公共选择、博弈论、行为科学，全部研究生水平，含一句话定义、核心要点、考点关联、常见误解与隐喻设计建议（`config/concepts.yaml`）。
-- **防重复循环**：随机选未用概念，记录在 `state/used_concepts.json`，用完一轮自动清零重来，且避开上一次的概念。
-- **LLM 生成**：支持任意 OpenAI 兼容接口（OpenAI / DeepSeek / 智谱 / Kimi / 通义 / 自建），提示词模板可自由修改（`prompts/story_prompt.md`）。
-- **无 Key 兜底**：不配置 `LLM_API_KEY` 时，自动从 `stories/pregenerated/` 预生成库按文件名顺序推送。
-- **8 种推送渠道**：Server酱、PushPlus、Bark、Telegram、企业微信、钉钉、飞书、SMTP 邮件，多渠道并行。
-- **全自动闭环**：GitHub Actions 定时触发 → 生成 → 推送 → 自动 commit 故事与状态回仓库。
-
-## 别人如何使用（新用户上手）
-
-本项目已设为 **GitHub 模板仓库**，欢迎自用与分发。三种方式任选其一：
-
-### 方式一：Use this template（推荐）
-
-1. 打开仓库首页，点击绿色按钮 **Use this template → Create a new repository**，为自己的仓库起个名字；
-2. 得到一个内容相同、提交历史独立的全新仓库；
-3. 按下方[五步部署](#五步部署)配置**你自己的** Secrets 并手动触发一次测试；
-4. 完成——定时任务、故事生成与推送都运行在你自己的仓库与渠道上，与本仓库数据完全隔离。
-
-### 方式二：Fork
-
-点右上角 **Fork**，之后同样配置 Secrets 并手动测试。两个注意点：
-
-> ⚠️ **Fork 的仓库定时任务默认是禁用的**：必须进 Actions 标签页手动点 **Enable scheduled workflows**，否则每天 12:00 的定时推送永远不会触发（手动 Run workflow 不受影响）。
->
-> 好处是可以随时 **Sync fork** 同步本仓库的后续更新（例如新增概念、脚本修复）。
-
-### 方式三：Clone 到本地运行
-
-```bash
-git clone https://github.com/luo173176/civil-service-fable-push.git
-cd civil-service-fable-push
-pip install -r requirements.txt
-cp .env.example .env      # 填入你自己的 LLM key 与推送渠道密钥
-python scripts/main.py    # 手动运行一次
-```
-
-需要定时就在本机用任务计划（Windows）或 crontab（Linux/macOS）调用 `python scripts/main.py`。
-
-### 新用户需要准备什么
-
-- 任一家 OpenAI 兼容服务商的 API Key（服务商与 BASE_URL 对照表见下文[更换 LLM](#更换-llm)）；
-- 一个推送渠道的 token（Server酱 / PushPlus 均为微信扫码注册即得）；
-- **无需修改任何代码**——概念库、提示词、推送逻辑全部现成；想改推送时间、加概念、换模型见下文[自定义](#自定义)。
+- **寓言辅助理解**：先讲故事，再揭晓题型和考点，帮助建立场景记忆。
+- **训练主题循环**：随机选择未使用主题，记录在 `state/used_concepts.json`，用完一轮自动循环。
+- **LLM 生成**：支持任意 OpenAI 兼容接口。
+- **无 Key 兜底**：未配置 `LLM_API_KEY` 时，从 `stories/pregenerated/` 按文件名顺序推送人工准备的训练文章。
+- **多渠道推送**：支持 Server酱、PushPlus、Bark、Telegram、企业微信、钉钉、飞书和 SMTP 邮件。
+- **自动闭环**：GitHub Actions 定时触发 → 生成寓言训练 → 推送 → 自动提交文章与状态。
 
 ## 目录结构
 
 ```text
 civil-service-fable-push/
-├── README.md                       # 本文件
-├── requirements.txt                # Python 依赖
-├── .env.example                    # 本地环境变量模板（复制为 .env 使用）
-├── .gitignore                      # 排除 .env、日志等
-├── .github/
-│   └── workflows/
-│       └── push.yml                # 每 15 分钟触发，档期窗口：每天中午 12:00（北京时间）
-├── config/
-│   ├── concepts.yaml               # 概念库（68 个概念）
-│   └── settings.example.yaml       # 可选配置模板（复制为 settings.yaml 生效）
-├── prompts/
-│   └── story_prompt.md             # 故事生成提示词模板
-├── scripts/
-│   ├── main.py                     # 入口：选概念→生成→保存→推送→记状态
-│   ├── llm.py                      # OpenAI 兼容接口封装与输出校验
-│   ├── push.py                     # 8 种渠道推送与 Markdown 格式适配
-│   ├── concepts.py                 # 概念库加载、校验、随机选取、状态读写
-│   └── utils.py                    # 日志、北京时间、文本变换、分段、重试
-├── stories/
-│   ├── pregenerated/               # 预生成故事库（无 LLM Key 时的兜底）
-│   └── （每日生成的故事按 YYYY-MM-DD-HH-概念名.md 存放）
-├── state/
-│   └── used_concepts.json          # 已用概念与推送历史
-├── examples/
-│   └── 阿罗不可能定理.md            # 一篇完整的示例故事
-└── logs/                           # 本地运行日志（不入库）
+├── .github/workflows/push.yml       # 定时生成与推送
+├── config/concepts.yaml             # 四川综合知识训练主题库
+├── prompts/story_prompt.md          # 寓言+题型训练提示词
+├── scripts/main.py                  # 选主题、生成、保存、推送、记状态
+├── scripts/llm.py                   # LLM 调用与文章结构校验
+├── scripts/push.py                  # 多渠道推送与格式适配
+├── stories/pregenerated/            # 无 LLM Key 时的人工兜底文章
+├── state/used_concepts.json         # 主题循环和推送历史
+└── tests/                            # 回归测试
 ```
-
-## 工作原理
-
-每次运行依次执行：
-
-1. **选概念**：从 `config/concepts.yaml` 随机取一个未使用的概念（也可 `--concept` 指定）；
-2. **生成故事**：调用 LLM 按 `prompts/story_prompt.md` 生成（前 85% 左右纯故事不剧透，结尾揭晓概念并解释）；无 Key 则取预生成库；
-3. **保存**：写入 `stories/YYYY-MM-DD-HH-概念名.md`（北京时间）；
-4. **推送**：向 `PUSH_CHANNEL` 指定的所有渠道推送 Markdown（各渠道自动做格式适配与分段）；
-5. **记录状态**：更新 `state/used_concepts.json`，由 GitHub Actions 自动 commit 回仓库。
 
 ## 五步部署
 
-### 第 1 步：创建 GitHub 仓库并上传代码
+### 1. 配置仓库
 
-在 [github.com/new](https://github.com/new) 新建一个仓库（Public 或 Private 均可），然后：
+可以直接 Fork 本仓库或使用模板创建自己的仓库。Fork 后需要在 Actions 页面点击 **Enable scheduled workflows**，否则定时任务不会运行。
 
-```bash
-cd civil-service-fable-push
-git init -b main
-git add .
-git commit -m "init: 公务员寓言每日推送"
-git remote add origin https://github.com/<你的用户名>/civil-service-fable-push.git
-git push -u origin main
-```
+### 2. 配置 Secrets
 
-或者用 GitHub CLI 一条龙：`gh repo create civil-service-fable-push --private --source=. --push`。
+最小配置为：
 
-> 网络环境访问 GitHub 不稳定时，可用 SSH over 443：在 `~/.ssh/config` 中配置
-> `Host github.com` → `HostName ssh.github.com` → `Port 443`，再以 `git@github.com:...` 推送。
+- `LLM_API_KEY`：任意 OpenAI 兼容模型的 API Key；
+- `LLM_BASE_URL`：接口地址；
+- `LLM_MODEL`：模型名称；
+- `PUSH_CHANNEL`：如 `serverchan`；
+- 对应渠道的 Token 或 Webhook。
 
-### 第 2 步：配置 Secrets
+高级配置还包括 `LLM_TEMPERATURE`、`LLM_MAX_TOKENS`、`LLM_TIMEOUT`、`LLM_MAX_RETRIES`。推送时间相关配置为 `SLOT_TIMES` 和 `SLOT_WINDOW_MINUTES`，详见 `.env.example`。
 
-仓库页面 → **Settings → Secrets and variables → Actions → New repository secret**，按需添加：
+### 3. 检查 Actions
 
-| Secret | 必填 | 说明 |
-| --- | --- | --- |
-| `LLM_API_KEY` | 有 LLM 就必填 | OpenAI 兼容接口的 Key |
-| `LLM_BASE_URL` | 可选 | 默认 `https://api.openai.com/v1` |
-| `LLM_MODEL` | 可选 | 默认 `deepseek-chat` |
-| `LLM_TEMPERATURE` | 可选 | 默认 `0.8` |
-| `PUSH_CHANNEL` | 必填 | 渠道名，逗号分隔多选 |
-| `SERVERCHAN_SENDKEY` | 用 Server酱 时填 | [sct.ftqq.com](https://sct.ftqq.com) 获取 |
-| `PUSHPLUS_TOKEN` | 用 PushPlus 时填 | [pushplus.plus](https://www.pushplus.plus) 获取 |
-| `BARK_URL` | 用 Bark 时填 | 形如 `https://api.day.app/你的DeviceKey` |
-| `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | 用 Telegram 时填 | BotFather 建 Bot；`@userinfobot` 查 chat_id |
-| `WECOM_WEBHOOK` | 用企业微信时填 | 群机器人 Webhook 地址 |
-| `DINGTALK_WEBHOOK` | 用钉钉时填 | 安全设置选**自定义关键词**（推荐关键词：寓言） |
-| `FEISHU_WEBHOOK` | 用飞书时填 | 群自定义机器人 Webhook 地址 |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `MAIL_TO` | 用邮件时填 | 465 走 SSL，587 走 STARTTLS；`SMTP_PASS` 是授权码 |
+确认工作流“每日寓言推送”处于启用状态。GitHub 的 schedule 是尽力而为调度，工作流每 15 分钟触发，并在 12:00 附近增加错峰触发；档期错过后默认持续补发，避免整天漏推。
 
-最省事的组合：`LLM_API_KEY` + `LLM_BASE_URL` + `LLM_MODEL` + `PUSH_CHANNEL=serverchan` + `SERVERCHAN_SENDKEY`，共 5 个。
+### 4. 手动运行测试
 
-### 第 3 步：确认 Actions 已启用
+在 **Actions → 每日寓言推送 → Run workflow** 手动运行一次，检查日志中是否出现：
 
-仓库顶部 **Actions** 标签页：若出现提示，点击 **I understand my workflows, go ahead and enable them**。确认左侧能看到"每日寓言推送"工作流。私有仓库默认每月有 2000 分钟免费额度，本项目每天约消耗 2 分钟，绰绰有余。
+- “本次概念”对应一个四川综合知识训练主题；
+- 文章包含寓言、题型拆解、必背清单、四川考场提醒和训练题；
+- 渠道显示推送成功或明确的跳过/失败原因；
+- `stories/` 和 `state/used_concepts.json` 有更新。
 
-### 第 4 步：手动触发一次测试
+### 5. 每日接收
 
-**Actions → 每日寓言推送 → Run workflow → Run workflow**，然后点进运行日志，依次检查：
-
-- "本次概念：xxx" 出现在日志中；
-- 每个已配置渠道打印"推送成功"或"跳过（缺环境变量）"；
-- 手机上收到推送；
-- 仓库 `stories/` 多了一个新文件，`state/used_concepts.json` 更新，Actions 自动产生一个 commit。
-
-### 第 5 步：放手自动运行
-
-测试通过后无需任何操作，每天北京时间 12:00 自动推送（受 GitHub 平台调度影响可能延迟，见下文注意事项）。想跳过等待可随时手动 Run workflow。
+默认每天北京时间 12:00 推送一篇。GitHub 调度可能延迟，但不会因为错过固定窗口而放弃当天补发。若必须分钟级准点，可使用外部定时服务调用 `workflow_dispatch`。
 
 ## 本地运行
 
 ```bash
-cd civil-service-fable-push
-
-# 1. 安装依赖（建议虚拟环境）
-python -m venv .venv
-source .venv/bin/activate          # Windows Git Bash: source .venv/Scripts/activate
 pip install -r requirements.txt
-
-# 2. 配置环境变量（或直接使用系统环境变量）
-cp .env.example .env               # 填入 LLM_API_KEY 与推送渠道密钥
-
-# 3. 运行
-python scripts/main.py                            # 完整流程
-python scripts/main.py --dry-run                  # 只生成保存，不推送、不写状态
-python scripts/main.py --concept arrow-impossibility  # 指定概念
-python scripts/main.py --list-concepts            # 查看概念库
+cp .env.example .env                 # 填写 LLM 和推送渠道配置
+python scripts/main.py               # 完整流程
+python scripts/main.py --dry-run     # 生成保存，不推送、不写状态
+python scripts/main.py --concept administrative-law
+python scripts/main.py --list-concepts
 ```
 
-## 自定义
+`--concept` 仍然保留这个参数名以兼容既有使用方式，但它现在表示训练主题 ID，而不是旧项目的学术概念 ID。
 
-### 修改推送时间
+## 添加训练主题
 
-默认每天北京时间 **12:00** 推送一次。GitHub 的 schedule 是尽力而为调度，高负载时会延迟或丢弃事件，因此工作流每 15 分钟触发，并在档期附近增加错峰 cron。脚本只在档期前跳过；**档期到了以后默认持续待发，直到当天成功**，所以即使 12:00–14:00 的事件全部丢失，14:15 之后恢复的下一次 schedule 也会补发，不会因固定 120 分钟窗口而整天漏发。若必须分钟级准点，仍应由外部定时器调用 `workflow_dispatch`。
-
-- **改档期时间**：新增 Secret `SLOT_TIMES`，填北京时间、逗号分隔，如 `08:30,21:30`；
-- **限制补发窗口**：Secret `SLOT_WINDOW_MINUTES`（默认不限制；填正数后表示档期后的最长补发分钟数，一般不建议设置）；
-- 手动 Run workflow **不受档期限制**，随时可加推一篇；
-- 想分钟级准点：可在 cron-job.org 等免费定时服务配置北京时间 12:00 调用本仓库的 workflow_dispatch API（创建一个仅 `workflow` 权限的 fine-grained token 即可）。
-
-### 添加概念
-
-编辑 `config/concepts.yaml`，照抄现有字段结构新增一段即可，`id` 必须唯一：
+编辑 `config/concepts.yaml`，保持以下字段完整，`id` 必须唯一：
 
 ```yaml
-- id: your-concept-id
-  name: 概念名
-  discipline: 学科
-  difficulty: 进阶            # 基础 / 进阶 / 研究生
-  one_liner: 一句话定义。
+- id: your-topic-id
+  name: 训练主题名称
+  discipline: 四川综合知识模块
+  difficulty: 适用题型
+  one_liner: 主题在考试中的核心定位。
   key_points:
-    - 要点一
-    - 要点二
-    - 要点三
-  exam_relevance: 考试关联。
-  misconception: 常见误解。
-  metaphor_hint: 隐喻设计建议。
+    - 必背要点一
+    - 必背要点二
+    - 必背要点三
+  exam_relevance: 四川综合知识中的考法和应用。
+  misconception: 常见错误理解或干扰项。
+  metaphor_hint: 寓言场景设计建议。
 ```
 
-### 更换 LLM
+提示词模板会把这些字段交给模型，生成“寓言+题型训练”文章。新增主题时，优先写清楚容易混淆的边界、适用题型和答题步骤，不要只写宽泛定义。
 
-改两个 Secrets 即可（`LLM_BASE_URL` + `LLM_MODEL`），任何 OpenAI 兼容接口都行：
+## 人工预生成文章
 
-| 服务商 | BASE_URL | 模型示例 |
-| --- | --- | --- |
-| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
-| DeepSeek | `https://api.deepseek.com` | `deepseek-chat` |
-| 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4` | `glm-4-flash` |
-| 月之暗面 | `https://api.moonshot.cn/v1` | `moonshot-v1-32k` |
-| 阿里通义 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` |
+把文章放进 `stories/pregenerated/`，并在正文中使用以下任一种标记，让程序能识别训练主题：
 
-生成风格与结构由 `prompts/story_prompt.md` 控制，可自由修改（保留 `{{字段}}` 占位符）。
+```markdown
+**训练主题：行政处罚与行政强制**
+```
 
-### 更换 / 新增推送渠道
+也兼容 `**主题：主题名**` 和旧格式 `**概念：主题名**`。预生成文章应保留以下章节：
 
-改 `PUSH_CHANNEL` 即可，可选值：`serverchan`、`pushplus`、`bark`、`telegram`、`wecom`、`dingtalk`、`feishu`、`mail`，逗号分隔可同时多渠道。各渠道格式适配已内置：Telegram 自动转 HTML 并分段、企业微信/钉钉/飞书自动把表格降级为文本、邮件自动转 HTML。
+```text
+## 寓言故事
+## 题型与考点揭晓
+## 题型拆解
+## 必背清单
+## 四川考场提醒
+## 训练题
+```
 
-两个渠道有特殊说明：**Bark** 对长文本支持有限，只推送前 1000 字摘要（完整内容看仓库）；**钉钉**自定义机器人需要安全设置，请选"自定义关键词"（推荐关键词：寓言），本项目的加签方式暂不支持。
+## 参考依据
 
-### 不用 LLM：预生成库
+本项目按四川省人力资源和社会保障厅 2024 年发布的大纲设计。大纲自 2024 年 5 月 1 日起用于全省事业单位公招公共科目《综合知识》命题，内容和题型以官方文件及当次招聘公告为准。
 
-把写好的故事放进 `stories/pregenerated/`（可先复制 `examples/` 下的文件），程序会按文件名顺序逐日推送，并在状态文件中记录进度。适合想完全人工把关内容质量的用法。
+- [四川省人力资源和社会保障厅：关于印发《四川省事业单位公开招聘工作人员公共科目〈综合知识〉笔试考试大纲》的通知](https://rst.sc.gov.cn/rst/gsgg/2024/2/21/064e5c7b998b473b9a333b1a50b24432.shtml)
+- [中国国家人才网转载：四川事业单位招聘笔试考什么？最新考纲](https://www.ncss.cn/ncss/jydt/jy/202402/20240227/2293258243.html)
+- [四川省人事考试中心：相关招聘公告示例](https://www.scpta.com.cn/front/News/info/381b9f40a7d84167b0140f42819d4100?t=72)
 
 ## 注意事项
 
-1. **定时与延迟**：GitHub Actions 的 `schedule` 是尽力而为调度。本项目用"每 15 分钟触发 + 档期窗口判断"绕开整点拥堵——正常情况下推送落在档期后 15-30 分钟，极端拥堵也不会晚于窗口上限（默认 2 小时）；LLM 生成失败时会自动带纠错信息重试，仍失败则转投预生成库兜底。
-2. **60 天不活跃会被暂停**：仓库连续 60 天没有任何 push，GitHub 会自动停用定时任务并发邮件提醒；本项目每天自动 commit，通常不会触发。若真被停用，去 Actions 页面手动重新 Enable 即可。
-3. **时区换算**：GitHub cron 只认 UTC；北京为 UTC+8 且无夏令时，两者恒差 8 小时（北京 12:00 = UTC 04:00）。本项目档期直接用北京时间配置（`SLOT_TIMES`），无需手动换算。
-4. **密钥安全**：密钥只放 GitHub Secrets 或本地 `.env`（已被 `.gitignore` 排除），不要写进代码、README 或 issue。
-5. **LLM 输出波动**：程序会校验输出必须包含全部六个章节、故事部分字数在要求区间内（严重超出 1000 字上限或不足会自动重试生成）；如某天生成最终失败，当天不会推送，次日恢复（也可手动重跑）。
-6. **推送长度**：Telegram、企业微信会自动按渠道上限分段；Bark 只推摘要。
-
-## 常见问题（FAQ）
-
-- **到点没运行？** Actions 页应能看到每 15 分钟一次的运行记录（窗口外的运行秒级结束、显示 success 属正常现象，日志为"不处于任何推送档期窗口"）；若档期后两小时仍未收到推送，点开最近一次 schedule 运行看日志。
-- **运行成功但没收到推送？** 查看日志中每个渠道的结果行：`skipped` 说明对应 Secret 没配，`failed` 会带具体错误；多渠道逗号分隔时注意不要带空格（带空格也能容忍，但建议规范）。
-- **报错"预生成库为空"？** 没配 `LLM_API_KEY` 且 `stories/pregenerated/` 里没有故事——二选一解决。
-- **查已推送过哪些概念？** 看 `state/used_concepts.json` 的 `history` 字段。
-- **想重新开始一轮循环？** 把 `state/used_concepts.json` 中的 `used_ids` 清空为 `[]` 即可。
-- **手动触发也失败了？** 常见原因：概念库 YAML 缩进错误（日志会指明哪个概念缺哪个字段）、LLM Key 余额不足或 `LLM_BASE_URL` 填错。
+- 训练文章用于学习和复习，不保证覆盖具体岗位当次考试，也不声称押中真题。
+- 时事主题应定期更新；历史事实、法律规定和政策表述如发生变化，应以最新官方文件为准。
+- 题型、考试科目、时间和分值可能随招聘单位和当次公告变化，不能仅凭本项目 README 判断。
+- 密钥只放 GitHub Secrets 或本地 `.env`，不要写进代码、README 或 Issue。

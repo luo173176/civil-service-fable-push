@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""程序入口：选概念 -> 生成故事（LLM 或预生成库）-> 保存 -> 推送 -> 记录状态。
+"""程序入口：选训练主题 -> 生成寓言训练（LLM 或预生成库）-> 保存 -> 推送 -> 记录状态。
 
 用法：
     python scripts/main.py                     # 完整流程
     python scripts/main.py --dry-run           # 生成并保存，但不推送、不写状态
-    python scripts/main.py --concept arrow-impossibility   # 指定概念
-    python scripts/main.py --list-concepts     # 列出概念库
+    python scripts/main.py --concept administrative-law    # 指定训练主题
+    python scripts/main.py --list-concepts                # 列出训练主题
 """
 from __future__ import annotations
 
@@ -36,13 +36,13 @@ logger = logging.getLogger("main")
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="公务员寓言每日推送")
+    parser = argparse.ArgumentParser(description="四川事业单位综合岗综合知识寓言训练每日推送")
     parser.add_argument("--dry-run", action="store_true",
                         help="生成并保存故事，但不推送、不写入状态文件")
     parser.add_argument("--concept", metavar="ID", default=None,
-                        help="指定概念 id（默认随机选取未使用的概念）")
+                        help="指定训练主题 id（默认随机选取未使用的主题）")
     parser.add_argument("--list-concepts", action="store_true",
-                        help="列出概念库后退出")
+                        help="列出训练主题后退出")
     return parser.parse_args()
 
 
@@ -52,13 +52,13 @@ def extract_title(story: str) -> str | None:
 
 
 def _pregen_concept_name(text: str, file: Path) -> str:
-    match = re.search(r"\*\*概念[：:]\s*(.+?)\*\*", text)
+    match = re.search(r"\*\*(?:概念|主题|题型)[：:]\s*(.+?)\*\*", text)
     return match.group(1).strip() if match else file.stem
 
 
 def pick_pregenerated(pregen_dir: Path, state: dict, concepts: list[dict],
                       want_name: str | None = None) -> tuple[str, dict] | None:
-    """无 LLM Key 时，从 stories/pregenerated/ 按文件名顺序取一篇未推送过的故事。
+    """无 LLM Key 时，从 stories/pregenerated/ 按文件名顺序取一篇未推送过的训练文章。
 
     want_name 非空时（--concept 指定），只在该概念对应的文件中选取。
     """
@@ -152,7 +152,7 @@ def main() -> int:
     state_path = ROOT / "state" / "used_concepts.json"
     state = load_state(state_path)
 
-    # scheduled 触发时按档期窗口决定是否真正推送；手动触发与本地运行不受限
+    # scheduled 触发时按档期判断是否真正推送；手动触发与本地运行不受限
     pending_slot = None
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
         pending_slot = current_schedule_slot(state, now_beijing())
@@ -174,7 +174,7 @@ def main() -> int:
                 return 1
         else:
             concept = pick_concept(concepts, state)
-        logger.info("本次概念：%s（%s / 难度：%s）",
+        logger.info("本次训练主题：%s（%s / 题型：%s）",
                     concept["name"], concept["discipline"], concept["difficulty"])
         try:
             story = client.generate_story(concept, ROOT / "prompts" / "story_prompt.md")
