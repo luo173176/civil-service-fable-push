@@ -8,9 +8,10 @@
     "social-capital",
     "path-dependence",
     "garbage-can",
-    "confirmation-bias"
+    "confirmation-bias",
+    "policy-implementation-gap"
   ],
-  "last_used_id": "confirmation-bias",
+  "last_used_id": "policy-implementation-gap",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -553,12 +554,16 @@
       "concept_name": "确认偏误",
       "source": "llm",
       "file": "2026-12-06-19-确认偏误.md"
+    },
+    {
+      "time": "2026-12-07T18:25:06+08:00",
+      "concept_id": "policy-implementation-gap",
+      "concept_name": "政策执行偏差",
+      "source": "llm",
+      "file": "2026-12-07-18-政策执行偏差.md"
     }
   ],
   "slot_done": {
-    "2026-11-29": [
-      "1200"
-    ],
     "2026-11-30": [
       "1200"
     ],
@@ -578,6 +583,9 @@
       "1200"
     ],
     "2026-12-06": [
+      "1200"
+    ],
+    "2026-12-07": [
       "1200"
     ]
   }
