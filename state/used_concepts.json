@@ -11,9 +11,10 @@
     "confirmation-bias",
     "policy-implementation-gap",
     "marxist-materialism",
-    "sichuan-province"
+    "sichuan-province",
+    "document-writing"
   ],
-  "last_used_id": "sichuan-province",
+  "last_used_id": "document-writing",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -577,12 +578,16 @@
       "concept_name": "四川省情与区域发展",
       "source": "llm",
       "file": "2026-12-08-18-四川省情与区域发展.md"
+    },
+    {
+      "time": "2026-12-09T14:46:04+08:00",
+      "concept_id": "document-writing",
+      "concept_name": "公文撰写与贯彻执行",
+      "source": "llm",
+      "file": "2026-12-09-14-公文撰写与贯彻执行.md"
     }
   ],
   "slot_done": {
-    "2026-12-01": [
-      "1200"
-    ],
     "2026-12-02": [
       "1200"
     ],
@@ -602,6 +607,9 @@
       "1200"
     ],
     "2026-12-08": [
+      "1200"
+    ],
+    "2026-12-09": [
       "1200"
     ]
   }
