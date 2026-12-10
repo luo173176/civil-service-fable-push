@@ -12,9 +12,10 @@
     "policy-implementation-gap",
     "marxist-materialism",
     "sichuan-province",
-    "document-writing"
+    "document-writing",
+    "decision-making"
   ],
-  "last_used_id": "document-writing",
+  "last_used_id": "decision-making",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -585,12 +586,16 @@
       "concept_name": "公文撰写与贯彻执行",
       "source": "llm",
       "file": "2026-12-09-14-公文撰写与贯彻执行.md"
+    },
+    {
+      "time": "2026-12-10T18:24:54+08:00",
+      "concept_id": "decision-making",
+      "concept_name": "管理决策与沟通协调",
+      "source": "llm",
+      "file": "2026-12-10-18-管理决策与沟通协调.md"
     }
   ],
   "slot_done": {
-    "2026-12-02": [
-      "1200"
-    ],
     "2026-12-03": [
       "1200"
     ],
@@ -610,6 +615,9 @@
       "1200"
     ],
     "2026-12-09": [
+      "1200"
+    ],
+    "2026-12-10": [
       "1200"
     ]
   }
