@@ -13,9 +13,10 @@
     "marxist-materialism",
     "sichuan-province",
     "document-writing",
-    "decision-making"
+    "decision-making",
+    "public-policy-cycle"
   ],
-  "last_used_id": "decision-making",
+  "last_used_id": "public-policy-cycle",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -593,15 +594,16 @@
       "concept_name": "管理决策与沟通协调",
       "source": "llm",
       "file": "2026-12-10-18-管理决策与沟通协调.md"
+    },
+    {
+      "time": "2026-12-12T18:32:54+08:00",
+      "concept_id": "public-policy-cycle",
+      "concept_name": "公共政策制定执行评估",
+      "source": "llm",
+      "file": "2026-12-12-18-公共政策制定执行评估.md"
     }
   ],
   "slot_done": {
-    "2026-12-03": [
-      "1200"
-    ],
-    "2026-12-04": [
-      "1200"
-    ],
     "2026-12-05": [
       "1200"
     ],
@@ -618,6 +620,9 @@
       "1200"
     ],
     "2026-12-10": [
+      "1200"
+    ],
+    "2026-12-12": [
       "1200"
     ]
   }
