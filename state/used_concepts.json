@@ -14,9 +14,10 @@
     "sichuan-province",
     "document-writing",
     "decision-making",
-    "public-policy-cycle"
+    "public-policy-cycle",
+    "verbal-understanding"
   ],
-  "last_used_id": "public-policy-cycle",
+  "last_used_id": "verbal-understanding",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -601,15 +602,16 @@
       "concept_name": "公共政策制定执行评估",
       "source": "llm",
       "file": "2026-12-12-18-公共政策制定执行评估.md"
+    },
+    {
+      "time": "2026-12-14T14:40:35+08:00",
+      "concept_id": "verbal-understanding",
+      "concept_name": "言语理解与表达",
+      "source": "llm",
+      "file": "2026-12-14-14-言语理解与表达.md"
     }
   ],
   "slot_done": {
-    "2026-12-05": [
-      "1200"
-    ],
-    "2026-12-06": [
-      "1200"
-    ],
     "2026-12-07": [
       "1200"
     ],
@@ -623,6 +625,9 @@
       "1200"
     ],
     "2026-12-12": [
+      "1200"
+    ],
+    "2026-12-14": [
       "1200"
     ]
   }
