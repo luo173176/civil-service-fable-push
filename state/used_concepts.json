@@ -15,9 +15,10 @@
     "document-writing",
     "decision-making",
     "public-policy-cycle",
-    "verbal-understanding"
+    "verbal-understanding",
+    "current-affairs-method"
   ],
-  "last_used_id": "verbal-understanding",
+  "last_used_id": "current-affairs-method",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -609,6 +610,13 @@
       "concept_name": "言语理解与表达",
       "source": "llm",
       "file": "2026-12-14-14-言语理解与表达.md"
+    },
+    {
+      "time": "2026-12-15T20:22:26+08:00",
+      "concept_id": "current-affairs-method",
+      "concept_name": "时事材料辨析",
+      "source": "llm",
+      "file": "2026-12-15-20-时事材料辨析.md"
     }
   ],
   "slot_done": {
