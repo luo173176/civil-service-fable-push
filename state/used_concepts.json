@@ -16,9 +16,10 @@
     "decision-making",
     "public-policy-cycle",
     "verbal-understanding",
-    "current-affairs-method"
+    "current-affairs-method",
+    "digital-technology"
   ],
-  "last_used_id": "current-affairs-method",
+  "last_used_id": "digital-technology",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -617,15 +618,16 @@
       "concept_name": "时事材料辨析",
       "source": "llm",
       "file": "2026-12-15-20-时事材料辨析.md"
+    },
+    {
+      "time": "2026-12-16T17:58:27+08:00",
+      "concept_id": "digital-technology",
+      "concept_name": "数字技术与人工智能",
+      "source": "llm",
+      "file": "2026-12-16-17-数字技术与人工智能.md"
     }
   ],
   "slot_done": {
-    "2026-12-07": [
-      "1200"
-    ],
-    "2026-12-08": [
-      "1200"
-    ],
     "2026-12-09": [
       "1200"
     ],
@@ -636,6 +638,9 @@
       "1200"
     ],
     "2026-12-14": [
+      "1200"
+    ],
+    "2026-12-16": [
       "1200"
     ]
   }
