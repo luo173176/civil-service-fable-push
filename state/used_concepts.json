@@ -18,9 +18,10 @@
     "verbal-understanding",
     "current-affairs-method",
     "digital-technology",
-    "document-types"
+    "document-types",
+    "public-management"
   ],
-  "last_used_id": "document-types",
+  "last_used_id": "public-management",
   "pregen_used": [
     "阿罗不可能定理.md"
   ],
@@ -633,12 +634,16 @@
       "concept_name": "公文文种辨析",
       "source": "llm",
       "file": "2026-12-17-15-公文文种辨析.md"
+    },
+    {
+      "time": "2026-12-18T16:16:04+08:00",
+      "concept_id": "public-management",
+      "concept_name": "公共管理职能与组织",
+      "source": "llm",
+      "file": "2026-12-18-16-公共管理职能与组织.md"
     }
   ],
   "slot_done": {
-    "2026-12-10": [
-      "1200"
-    ],
     "2026-12-12": [
       "1200"
     ],
@@ -649,6 +654,9 @@
       "1200"
     ],
     "2026-12-17": [
+      "1200"
+    ],
+    "2026-12-18": [
       "1200"
     ]
   }
